@@ -18,89 +18,479 @@
     <template id="about">
         <h3>About the Flexible Menu</h3>
         <p>
-            This is the about page. Learn more about the flexible menu by visiting 
-            <a class="fgblue" href="https://sandy98.github.io/flexmenu/" target="_blank">the FlexMenu demo site.</a>.
+            This is the about page. Learn more about the flexible menu by visiting
+            <a class="fgblue" href="https://sandy98.github.io/flexmenu/" target="_blank">the FlexMenu demo site</a>.
         </p>
     </template>
     <template id="getting-started">
         <h3>Getting Started</h3>
         <p>
             Let's begin with a classic example of the flexible menu, to demonstrate its capabilities by
-            outlining the navigation structure of the documentation for the flexible menu itself. 
-            The documentation is organized into several sections, each dedicated to a specific component of 
+            outlining the navigation structure of the documentation for the flexible menu itself.
+            The documentation is organized into several sections, each dedicated to a specific component of
             the flexible menu. You can navigate through these sections using the menu items below.
         </p>
+
+        <h4>I. Installation</h4>
         <p>
-            <h3>I. Installation</h3>
-            <p>
-                The fastest way to get started with the flexible menu is to include the flexmenu.js script in your HTML file, like so:
-                <pre><code>&lt;script src="https://unpkg.com/@esavoretti/flexmenu" type="module"&gt;&lt;/script&gt;</code></pre>
-                or
-                <pre><code>&lt;script type="module" src="https://cdn.jsdelivr.net/gh/sandy98/flexmenu/flexmenu.js"&gt;&lt;/script&gt;</code></pre>
-                Of course, you can also download the flexmenu.js file and include it locally in your project.
-                This includes intalling it via <pre><code> npm install @esavoretti/flexmenu </code></pre> and
-                then copying it to your project folder and including it with a relative path, like so:
-                <pre><code>&lt;script src="path/to/flexmenu.js" type="module"&gt;&lt;/script&gt;</code></pre><br />
-                In any case, always keep in mind that the flexmenu.js script must be included with the type="module" attribute, as it uses ES6 module syntax.
-            </p>
+            The fastest way to get started with the flexible menu is to include the <code>flexmenu.js</code> script in your HTML file from a CDN:
         </p>
-        <h3>II. Usage</h3>
+        <pre><code>&lt;script src="https://unpkg.com/@esavoretti/flexmenu" type="module"&gt;&lt;/script&gt;</code></pre>
+        <p>or via jsDelivr:</p>
+        <pre><code>&lt;script type="module" src="https://cdn.jsdelivr.net/gh/sandy98/flexmenu/flexmenu.js"&gt;&lt;/script&gt;</code></pre>
         <p>
-            Here's a typical structure showing flex-menu as the main component, with color-label, menu-item, 
-            menu-list, main-menu, and hamburger-button as its subcomponents. 
-            Each of these components has its own documentation section that you can access through the menu.
-            <br />
-            <pre><code>
-                &lt;flex-menu&gt;
-                    &lt;menu-item&gt;
-                        Home
-                    &lt;/menu-item&gt;
-                    &lt;menu-list menu-title="Documentation"&gt;
-                        &lt;menu-item href="#getting-started"&gt;Getting Started&lt;/menu-item&gt;
-                        &lt;menu-separator&gt;&lt;/menu-separator&gt;
-                        &lt;menu-item href="#color-label"&gt;Color Label&lt;/menu-item&gt;
-                        &lt;menu-item href="#menu-item"&gt;Menu Item&lt;/menu-item&gt;
-                        &lt;menu-item href="#menu-list"&gt;Menu List&lt;/menu-item&gt;
-                        &lt;menu-item href="#main-menu"&gt;Main Menu&lt;/menu-item&gt;
-                        &lt;menu-item href="#hamburger-button"&gt;Hamburger Button&lt;/menu-item&gt;
-                    &lt;/menu-list&gt;
-                    &lt;menu-item href="#configuration"&gt;Configuration&lt;/menu-item&gt;
-                    &lt;menu-item href="#about"&gt;About&lt;/menu-item&gt;
-                &lt;/flex-menu&gt;
-            </code></pre>
+            You can also install the package locally with npm:
         </p>
+        <pre><code>npm install @esavoretti/flexmenu</code></pre>
         <p>
-            The previous html code snippet illustrates how to structure the flexible menu with its various components. 
-            Each menu item corresponds to a section in the documentation, allowing you to easily navigate and learn
+            and include <code>flexmenu.js</code> using a relative path:
         </p>
+        <pre><code>&lt;script src="path/to/flexmenu.js" type="module"&gt;&lt;/script&gt;</code></pre>
         <p>
-            Time to move on to the next sections, where we will delve into the details of each component, 
-            starting with the most basic component: <a class="fgblue" href="#color-label">the color label</a>.
+            In all cases, keep in mind that <code>flexmenu.js</code> must be loaded with <code>type="module"</code>, as it uses ES module syntax and automatically registers all custom elements (while also exporting their classes).
+        </p>
+
+        <h4>II. Usage</h4>
+        <p>
+            Here is a typical structure showing <code>&lt;flex-menu&gt;</code> as the top-level component, with
+            <code>&lt;color-label&gt;</code>, <code>&lt;menu-item&gt;</code>, <code>&lt;menu-list&gt;</code>,
+            <code>&lt;menu-separator&gt;</code>, <code>&lt;main-menu&gt;</code>, and <code>&lt;hamburger-button&gt;</code>
+            as its building blocks:
+        </p>
+        <pre><code>&lt;flex-menu bg-color="steelblue" fg-color="aliceblue" sel-color="aqua"&gt;
+    &lt;menu-item href="#home" use-default-handler&gt;Home&lt;/menu-item&gt;
+    &lt;menu-list menu-title="Documentation"&gt;
+        &lt;menu-item href="#getting-started"&gt;Getting Started&lt;/menu-item&gt;
+        &lt;menu-separator&gt;&lt;/menu-separator&gt;
+        &lt;menu-item href="#color-label"&gt;Color Label&lt;/menu-item&gt;
+        &lt;menu-item href="#menu-item"&gt;Menu Item&lt;/menu-item&gt;
+        &lt;menu-item href="#menu-list"&gt;Menu List&lt;/menu-item&gt;
+        &lt;menu-item href="#main-menu"&gt;Main Menu&lt;/menu-item&gt;
+        &lt;menu-item href="#hamburger-button"&gt;Hamburger Button&lt;/menu-item&gt;
+        &lt;menu-item href="#flex-menu"&gt;Flexible Menu&lt;/menu-item&gt;
+    &lt;/menu-list&gt;
+    &lt;menu-item href="#configuration"&gt;Configuration&lt;/menu-item&gt;
+    &lt;menu-item href="#about"&gt;About&lt;/menu-item&gt;
+&lt;/flex-menu&gt;</code></pre>
+        <p>
+            The snippet above illustrates how to compose a responsive menu with FlexMenu's components.
+            Each menu item corresponds to a section in the documentation, allowing you to easily navigate and explore the library.
+        </p>
+
+        <h4>III. Provided Components</h4>
+        <ul class="doc-list">
+            <li><a class="fgblue" href="#color-label"><code>&lt;color-label&gt;</code></a> (<code>ColorLabel</code>): Base presentational element using the shared <code>ColorMixin</code> styling pipeline.</li>
+            <li><a class="fgblue" href="#menu-item"><code>&lt;menu-item&gt;</code></a> (<code>MenuItem</code>): Clickable, navigation-ready menu entry with hover/selected states and custom click events.</li>
+            <li><a class="fgblue" href="#menu-list"><code>&lt;menu-list&gt;</code></a> (<code>MenuList</code>) &amp; <code>&lt;menu-separator&gt;</code> (<code>MenuSeparator</code>): Dropdown/submenu container accepting <code>&lt;menu-item&gt;</code>, nested <code>&lt;menu-list&gt;</code>, and <code>&lt;menu-separator&gt;</code> dividers.</li>
+            <li><a class="fgblue" href="#main-menu"><code>&lt;main-menu&gt;</code></a> (<code>MainMenu</code>): Orientation-aware <code>&lt;nav&gt;</code> container that switches between a horizontal row (landscape) and a vertical column (portrait).</li>
+            <li><a class="fgblue" href="#hamburger-button"><code>&lt;hamburger-button&gt;</code></a> (<code>HamburgerButton</code>): Animated three-bar toggle button shown on portrait viewports.</li>
+            <li><a class="fgblue" href="#flex-menu"><code>&lt;flex-menu&gt;</code></a> (<code>FlexMenu</code>): Top-level responsive navigation bar combining <code>&lt;main-menu&gt;</code> and <code>&lt;hamburger-button&gt;</code>.</li>
+        </ul>
+
+        <p class="doc-nav">
+            Next: <a class="fgblue" href="#color-label">Color Label &amp; Global Styling System &rarr;</a>
         </p>
     </template>
-    <template id="flex-menu">
-        <h3>Flex Menu Documentation</h3>
-        <p>This section provides documentation for the flex menu component.</p>
-    </template>
+
     <template id="color-label">
-        <h3>Color Label Documentation</h3>
-        <p>This section provides documentation for the color label component.</p>
+        <h3>Color Label (<code>&lt;color-label&gt;</code>)</h3>
+        <p>
+            <code>&lt;color-label&gt;</code> (class <code>ColorLabel</code>) is the foundational presentational component of FlexMenu.
+            It renders a centered inline-flex label (<code>10rem</code> wide, <code>max-width: 15rem</code>, <code>1.5rem</code> tall)
+            with smooth color transitions (<code>0.3s ease</code>) and non-selectable text. If no content is provided in its slot,
+            it displays its tag name (<code>COLOR-LABEL</code>) as fallback text.
+        </p>
+        <p>
+            It is commonly used for non-navigating branding or logo slots inside <code>&lt;flex-menu&gt;</code>, and is also used
+            internally by <code>&lt;menu-list&gt;</code> to render its dropdown header.
+        </p>
+
+        <h4>Example</h4>
+        <pre><code>&lt;color-label fg-color="white" bg-color="#333" sel-color="coral"&gt;
+    Label Content
+&lt;/color-label&gt;
+
+&lt;!-- Using &lt;color-label&gt; as a clickable logo inside &lt;flex-menu&gt; --&gt;
+&lt;color-label onclick="location.href='#home';"&gt;
+    &lt;img src="img/fm128.png" height="24" alt="Logo" /&gt;
+&lt;/color-label&gt;</code></pre>
+
+        <h4>Global Styling System (<code>ColorMixin</code>)</h4>
+        <p>
+            <code>&lt;color-label&gt;</code>, <code>&lt;menu-item&gt;</code>, <code>&lt;menu-list&gt;</code>,
+            <code>&lt;main-menu&gt;</code>, <code>&lt;hamburger-button&gt;</code>, and <code>&lt;flex-menu&gt;</code> all inherit
+            from the internal <code>ColorMixin</code>. Setting any of the color attributes or DOM properties below updates the
+            matching CSS custom property on the host element, which automatically cascades across Shadow DOM boundaries to
+            child components (unless overridden on a specific child).
+        </p>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th>HTML Attribute</th>
+                    <th>DOM Property</th>
+                    <th>CSS Variable</th>
+                    <th>Default Value</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>fg-color</code></td>
+                    <td><code>fgColor</code></td>
+                    <td><code>--fg-color</code></td>
+                    <td><code>aliceblue</code></td>
+                    <td>Foreground / text color (also used for icons and separators).</td>
+                </tr>
+                <tr>
+                    <td><code>bg-color</code></td>
+                    <td><code>bgColor</code></td>
+                    <td><code>--bg-color</code></td>
+                    <td><code>steelblue</code></td>
+                    <td>Default background color.</td>
+                </tr>
+                <tr>
+                    <td><code>sel-color</code></td>
+                    <td><code>selColor</code></td>
+                    <td><code>--sel-color</code></td>
+                    <td><code>rgb(190, 252, 190)</code></td>
+                    <td>Background color applied when the element is in the selected state.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Shared Selection Properties &amp; Methods</h4>
+        <p>Available on <code>&lt;color-label&gt;</code> and every other <code>ColorMixin</code>-based component:</p>
+        <ul class="doc-list">
+            <li><code>selected</code> <em>(Boolean)</em>: Gets or sets the active selection state (reflects the <code>.selected</code> class on the host element).</li>
+            <li><code>select()</code>: Adds the <code>.selected</code> class to put the component in the selected state.</li>
+            <li><code>unselect()</code>: Removes the <code>.selected</code> class.</li>
+            <li><code>toggleSelected()</code>: Toggles the <code>.selected</code> class on or off.</li>
+        </ul>
+
+        <p class="doc-nav">
+            <a class="fgblue" href="#getting-started">&larr; Getting Started</a> |
+            <a class="fgblue" href="#menu-item">Menu Item &rarr;</a>
+        </p>
     </template>
+
     <template id="menu-item">
-        <h3>Menu Item Documentation</h3>
-        <p>This section provides documentation for the menu item component.</p>
+        <h3>Menu Item (<code>&lt;menu-item&gt;</code>)</h3>
+        <p>
+            <code>&lt;menu-item&gt;</code> (class <code>MenuItem</code>) is a clickable navigation entry built on
+            <code>ColorMixin</code>. It adds interactive hover/selected visual feedback, optional built-in navigation handling,
+            sibling deselection, and a custom click event that bubbles cleanly across Shadow DOM boundaries.
+        </p>
+
+        <h4>Example</h4>
+        <pre><code>&lt;!-- Automatic navigation &amp; sibling selection --&gt;
+&lt;menu-item href="#gallery" use-default-handler fg-color="yellow"&gt;
+    Gallery
+&lt;/menu-item&gt;
+
+&lt;!-- Custom click handling via event listener --&gt;
+&lt;menu-item id="custom-item" href="#reports"&gt;Reports&lt;/menu-item&gt;
+&lt;script&gt;
+    document.querySelector('#custom-item').addEventListener('menu-item-click', (ev) =&gt; {
+        const item = ev.detail.target;
+        item.unselectSiblings();
+        item.select();
+        console.log('Clicked:', item.href);
+    });
+&lt;/script&gt;</code></pre>
+
+        <h4>Attributes &amp; Properties</h4>
+        <p>In addition to all <a class="fgblue" href="#color-label"><code>ColorMixin</code></a> attributes and properties (<code>fg-color</code>, <code>bg-color</code>, <code>sel-color</code>, <code>selected</code>):</p>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th>HTML Attribute</th>
+                    <th>DOM Property</th>
+                    <th>Type</th>
+                    <th>Default</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>href</code></td>
+                    <td><code>href</code></td>
+                    <td><code>String</code></td>
+                    <td><code>'#'</code></td>
+                    <td>Destination URL or hash fragment used for navigation.</td>
+                </tr>
+                <tr>
+                    <td><code>use-default-handler</code></td>
+                    <td><code>useDefaultHandler</code></td>
+                    <td><code>Boolean</code></td>
+                    <td><code>false</code></td>
+                    <td>When present, clicking automatically unselects sibling <code>&lt;menu-item&gt;</code> elements, selects this item, and navigates to <code>href</code>. Also auto-selects on connect if <code>location.href.endsWith(this.href)</code>. Calling <code>removeAttribute('use-default-handler')</code> resets it to <code>false</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Methods</h4>
+        <ul class="doc-list">
+            <li><code>defaultHandler(force = false)</code>: Runs the built-in selection and navigation logic (unselects siblings, selects itself, and sets <code>location.href = this.href</code>). Executes only when <code>useDefaultHandler</code> is <code>true</code> or <code>force</code> is <code>true</code>.</li>
+            <li><code>unselectSiblings()</code>: Finds all <code>&lt;menu-item&gt;</code> elements inside <code>this.parentElement</code> and calls <code>unselect()</code> on every sibling except itself.</li>
+            <li>Also inherits <code>select()</code>, <code>unselect()</code>, and <code>toggleSelected()</code> from <code>ColorMixin</code>.</li>
+        </ul>
+
+        <h4>Custom Events</h4>
+        <ul class="doc-list">
+            <li>
+                <code>menu-item-click</code> <em>(<code>bubbles: true</code>, <code>composed: true</code>)</em>: Dispatched on every click before <code>defaultHandler()</code> runs.
+                <pre><code>{
+    target: MenuItem,     // The clicked &lt;menu-item&gt; instance
+    type: 'click',
+    srcEvent: MouseEvent  // The original native click event
+}</code></pre>
+            </li>
+        </ul>
+
+        <h4>Visual States</h4>
+        <ul class="doc-list">
+            <li><strong>Hover:</strong> Swaps foreground and background colors (<code>--bg-color</code> text on <code>--fg-color</code> background) with a <code>1px dotted</code> border.</li>
+            <li><strong>Selected:</strong> Displays <code>--bg-color</code> text on <code>--sel-color</code> background with a <code>1px dotted</code> border.</li>
+            <li><strong>Selected + Hover:</strong> Displays <code>--sel-color</code> text on <code>--bg-color</code> background with a <code>1px dotted</code> border.</li>
+        </ul>
+
+        <p class="doc-nav">
+            <a class="fgblue" href="#color-label">&larr; Color Label</a> |
+            <a class="fgblue" href="#menu-list">Menu List &rarr;</a>
+        </p>
     </template>
+
     <template id="menu-list">
-        <h3>Menu List Documentation</h3>
-        <p>This section provides documentation for the menu list component.</p>
+        <h3>Menu List (<code>&lt;menu-list&gt;</code>) &amp; Menu Separator (<code>&lt;menu-separator&gt;</code>)</h3>
+        <p>
+            <code>&lt;menu-list&gt;</code> (class <code>MenuList</code>) is a hover-activated dropdown container built on
+            <code>ColorMixin</code>. It renders an internal <code>&lt;color-label&gt;</code> trigger with a downward triangle
+            indicator (<code>&#9660;</code>) that rotates 180&deg; on hover while revealing its slotted items.
+        </p>
+
+        <h4>Example</h4>
+        <pre><code>&lt;menu-list menu-title="Docs"&gt;
+    &lt;menu-item href="#getting-started"&gt;Getting Started&lt;/menu-item&gt;
+    &lt;menu-separator&gt;&lt;/menu-separator&gt;
+    &lt;menu-item href="#color-label"&gt;Color Label&lt;/menu-item&gt;
+    &lt;menu-item href="#menu-item"&gt;Menu Item&lt;/menu-item&gt;
+    &lt;menu-list menu-title="More"&gt;
+        &lt;menu-item href="#main-menu"&gt;Main Menu&lt;/menu-item&gt;
+        &lt;menu-item href="#hamburger-button"&gt;Hamburger Button&lt;/menu-item&gt;
+    &lt;/menu-list&gt;
+&lt;/menu-list&gt;</code></pre>
+
+        <h4>Attributes &amp; Properties</h4>
+        <p>In addition to all <a class="fgblue" href="#color-label"><code>ColorMixin</code></a> attributes and properties:</p>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th>HTML Attribute</th>
+                    <th>DOM Property</th>
+                    <th>Type</th>
+                    <th>Default</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>menu-title</code></td>
+                    <td><code>menuTitle</code></td>
+                    <td><code>String</code></td>
+                    <td><code>'MENU-LIST'</code></td>
+                    <td>Title shown in the dropdown's trigger label. Updating the attribute or property updates the rendered label immediately.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Methods</h4>
+        <ul class="doc-list">
+            <li><code>showTitle()</code>: Synchronizes the internal <code>&lt;color-label&gt;</code> text with the current <code>menuTitle</code> value.</li>
+            <li>Also inherits <code>select()</code>, <code>unselect()</code>, and <code>toggleSelected()</code> from <code>ColorMixin</code>.</li>
+        </ul>
+
+        <h4>Slotted Children &amp; Responsive Positioning</h4>
+        <ul class="doc-list">
+            <li><strong>Allowed children:</strong> Only <code>&lt;menu-item&gt;</code>, nested <code>&lt;menu-list&gt;</code>, and <code>&lt;menu-separator&gt;</code> elements are displayed inside the dropdown; any other slotted element is hidden via <code>::slotted(*)</code>.</li>
+            <li><strong>Landscape screens:</strong> The dropdown opens directly below the trigger label (<code>top: 1.5rem; left: 0</code>).</li>
+            <li><strong>Portrait screens:</strong> The submenu flies out to the right of the trigger label (<code>top: 0; left: 99%</code>) so it works cleanly inside a vertical mobile menu.</li>
+            <li>A <code>&lt;menu-separator&gt;</code> is automatically placed at the top of the dropdown list.</li>
+        </ul>
+
+        <h4>Menu Separator (<code>&lt;menu-separator&gt;</code>)</h4>
+        <p>
+            <code>&lt;menu-separator&gt;</code> (class <code>MenuSeparator</code>) is a lightweight custom element extending
+            <code>HTMLElement</code> with no custom attributes, methods, or events. When placed inside a <code>&lt;menu-list&gt;</code>,
+            it renders as a full-width <code>1px</code> horizontal divider colored with <code>var(--fg-color)</code> to visually
+            group related menu items.
+        </p>
+
+        <p class="doc-nav">
+            <a class="fgblue" href="#menu-item">&larr; Menu Item</a> |
+            <a class="fgblue" href="#main-menu">Main Menu &rarr;</a>
+        </p>
     </template>
+
     <template id="main-menu">
-        <h3>Main Menu Documentation</h3>
-        <p>This section provides documentation for the main menu component.</p>
+        <h3>Main Menu (<code>&lt;main-menu&gt;</code>)</h3>
+        <p>
+            <code>&lt;main-menu&gt;</code> (class <code>MainMenu</code>) extends <code>MenuList</code> and provides an
+            orientation-aware <code>&lt;nav&gt;</code> container for top-level navigation items. Unlike <code>&lt;menu-list&gt;</code>,
+            it renders its slotted children directly without a title header or hover-to-open wrapper.
+        </p>
+        <p>
+            <code>&lt;flex-menu&gt;</code> uses <code>&lt;main-menu&gt;</code> internally to host your menu entries, and you can
+            also use <code>&lt;main-menu&gt;</code> standalone when you want an orientation-responsive navigation bar without
+            fixed viewport positioning or a hamburger button.
+        </p>
+
+        <h4>Example</h4>
+        <pre><code>&lt;main-menu bg-color="darkslategray" fg-color="white"&gt;
+    &lt;menu-item href="#home" use-default-handler&gt;Home&lt;/menu-item&gt;
+    &lt;menu-list menu-title="Products"&gt;
+        &lt;menu-item href="#web"&gt;Web&lt;/menu-item&gt;
+        &lt;menu-item href="#mobile"&gt;Mobile&lt;/menu-item&gt;
+    &lt;/menu-list&gt;
+    &lt;menu-item href="#contact" use-default-handler&gt;Contact&lt;/menu-item&gt;
+&lt;/main-menu&gt;</code></pre>
+
+        <h4>Behavior &amp; Responsive Layout</h4>
+        <ul class="doc-list">
+            <li><strong>Landscape (<code>@media screen and (orientation: landscape)</code>):</strong> Arranges children horizontally in a row (<code>flex-direction: row; align-items: center</code>).</li>
+            <li><strong>Portrait (default):</strong> Stacks children vertically in a column (<code>flex-direction: column; width: fit-content</code>).</li>
+            <li><strong>No title:</strong> <code>menuTitle</code> always returns <code>""</code>, and setting <code>menuTitle</code> or calling <code>showTitle()</code> has no effect.</li>
+            <li><strong>Slotted content:</strong> Accepts any top-level elements such as <code>&lt;color-label&gt;</code>, <code>&lt;menu-item&gt;</code>, and <code>&lt;menu-list&gt;</code>.</li>
+        </ul>
+
+        <h4>Attributes, Properties &amp; Methods</h4>
+        <p>
+            Inherits all <a class="fgblue" href="#color-label"><code>ColorMixin</code></a> attributes
+            (<code>fg-color</code>, <code>bg-color</code>, <code>sel-color</code>), properties
+            (<code>fgColor</code>, <code>bgColor</code>, <code>selColor</code>, <code>selected</code>), and methods
+            (<code>select()</code>, <code>unselect()</code>, <code>toggleSelected()</code>).
+        </p>
+
+        <p class="doc-nav">
+            <a class="fgblue" href="#menu-list">&larr; Menu List</a> |
+            <a class="fgblue" href="#hamburger-button">Hamburger Button &rarr;</a>
+        </p>
     </template>
+
     <template id="hamburger-button">
-        <h3>Hamburger Button Documentation</h3>
-        <p>This section provides documentation for the hamburger button component.</p>
+        <h3>Hamburger Button (<code>&lt;hamburger-button&gt;</code>)</h3>
+        <p>
+            <code>&lt;hamburger-button&gt;</code> (class <code>HamburgerButton</code>) is a responsive toggle button built on
+            <code>ColorMixin</code>. It renders a fixed top-right <code>1.5rem &times; 1.5rem</code> button (<code>z-index: 100</code>)
+            containing three horizontal bars that smoothly animate (<code>0.3s ease</code>) into an <code>&times;</code> close icon
+            when opened.
+        </p>
+
+        <h4>Example</h4>
+        <pre><code>&lt;hamburger-button id="nav-toggle" fg-color="aliceblue" bg-color="steelblue"&gt;&lt;/hamburger-button&gt;
+
+&lt;script&gt;
+    const btn = document.querySelector('#nav-toggle');
+    btn.addEventListener('hamburger-toggle', (ev) =&gt; {
+        console.log('Menu is now:', ev.detail.isOpen ? 'open' : 'closed');
+    });
+&lt;/script&gt;</code></pre>
+
+        <h4>Responsive Visibility &amp; Styling</h4>
+        <ul class="doc-list">
+            <li><strong>Portrait (default):</strong> Visible and pinned to the top-right corner of the viewport (<code>position: fixed; top: 0; right: 0</code>).</li>
+            <li><strong>Landscape (<code>@media screen and (orientation: landscape)</code>):</strong> Automatically hidden (<code>display: none</code>).</li>
+            <li><strong>Colors:</strong> Uses <code>fg-color</code> / <code>--fg-color</code> for the three animated bars and <code>bg-color</code> / <code>--bg-color</code> for the button background.</li>
+            <li><strong>Open state:</strong> Managed by the <code>.open</code> CSS class on the host element.</li>
+        </ul>
+
+        <h4>Properties &amp; Methods</h4>
+        <p>In addition to <a class="fgblue" href="#color-label"><code>ColorMixin</code></a> attributes and properties:</p>
+        <ul class="doc-list">
+            <li><code>isopen</code> <em>(Boolean, read-only)</em>: Returns <code>true</code> when the button is open (has the <code>.open</code> class), or <code>false</code> otherwise.</li>
+            <li><code>toggle()</code>: Toggles the open/closed state and dispatches <code>hamburger-toggle</code>.</li>
+            <li><code>open()</code>: Forces the button into the open state and dispatches <code>hamburger-toggle</code>.</li>
+            <li><code>close()</code>: Forces the button into the closed state and dispatches <code>hamburger-toggle</code>.</li>
+            <li><code>dispatchToggleEvent()</code>: Dispatches the <code>hamburger-toggle</code> event reflecting the current <code>isopen</code> state.</li>
+        </ul>
+
+        <h4>Custom Events</h4>
+        <ul class="doc-list">
+            <li>
+                <code>hamburger-toggle</code> <em>(<code>bubbles: true</code>, <code>composed: true</code>)</em>: Fired whenever the button is clicked or toggled via <code>toggle()</code>, <code>open()</code>, or <code>close()</code>.
+                <pre><code>{
+    isOpen: true // Boolean reflecting the new state (button.isopen)
+}</code></pre>
+            </li>
+        </ul>
+
+        <p class="doc-nav">
+            <a class="fgblue" href="#main-menu">&larr; Main Menu</a> |
+            <a class="fgblue" href="#flex-menu">Flexible Menu &rarr;</a>
+        </p>
+    </template>
+
+    <template id="flex-menu">
+        <h3>Flexible Menu (<code>&lt;flex-menu&gt;</code>)</h3>
+        <p>
+            <code>&lt;flex-menu&gt;</code> (class <code>FlexMenu</code>) is the top-level responsive navigation bar that brings
+            all of FlexMenu's components together. Internally, its Shadow DOM wraps your slotted content inside a
+            <code>&lt;main-menu&gt;</code> alongside a <code>&lt;hamburger-button&gt;</code>, switching seamlessly between a
+            full-width horizontal bar on landscape screens and a collapsible drawer menu on portrait screens using pure CSS.
+        </p>
+
+        <h4>Example</h4>
+        <pre><code>&lt;flex-menu id="site-menu" bg-color="seagreen" fg-color="aliceblue" sel-color="aqua"&gt;
+    &lt;color-label onclick="location.href='#home';"&gt;
+        &lt;img src="img/fm128.png" height="24" alt="Logo" /&gt;
+    &lt;/color-label&gt;
+    &lt;menu-item href="#home" use-default-handler&gt;Home&lt;/menu-item&gt;
+    &lt;menu-list menu-title="Docs"&gt;
+        &lt;menu-item href="#getting-started" use-default-handler&gt;Getting Started&lt;/menu-item&gt;
+        &lt;menu-separator&gt;&lt;/menu-separator&gt;
+        &lt;menu-item href="#flex-menu" use-default-handler&gt;Flexible Menu&lt;/menu-item&gt;
+    &lt;/menu-list&gt;
+    &lt;menu-item href="#about" use-default-handler&gt;About&lt;/menu-item&gt;
+&lt;/flex-menu&gt;</code></pre>
+
+        <h4>Responsive Behavior</h4>
+        <ul class="doc-list">
+            <li><strong>Fixed top bar:</strong> Positioned with <code>position: fixed; top: 0; left: 0; z-index: 50</code>. Add top spacing (for example <code>margin-top: 2.5rem</code>) to your page's main content container so it does not sit under the bar.</li>
+            <li><strong>Landscape (<code>@media screen and (orientation: landscape)</code>):</strong> Expands to <code>width: 100%</code> and <code>height: 1.5rem</code> with <code>var(--bg-color)</code> background; <code>&lt;main-menu&gt;</code> displays horizontally and <code>&lt;hamburger-button&gt;</code> is hidden.</li>
+            <li><strong>Portrait (default):</strong> Displays <code>&lt;hamburger-button&gt;</code> in the top-right corner and keeps <code>&lt;main-menu&gt;</code> hidden until the button is opened (via <code>.wrapper:has(hamburger-button.open) main-menu</code>), revealing the vertical navigation stack at the top-left.</li>
+        </ul>
+
+        <h4>Color Cascading</h4>
+        <p>
+            <code>&lt;flex-menu&gt;</code> inherits all <a class="fgblue" href="#color-label"><code>ColorMixin</code></a> attributes
+            and properties (<code>fg-color</code>, <code>bg-color</code>, <code>sel-color</code>). Setting them on
+            <code>&lt;flex-menu&gt;</code> automatically cascades the corresponding CSS custom properties to the internal
+            <code>&lt;main-menu&gt;</code>, <code>&lt;hamburger-button&gt;</code>, and every slotted child component. Any
+            individual child can still override these colors with its own attributes.
+        </p>
+
+        <h4>Listening to Events &amp; Programmatic Control</h4>
+        <p>
+            Because both <code>menu-item-click</code> and <code>hamburger-toggle</code> are dispatched with
+            <code>bubbles: true</code> and <code>composed: true</code>, you can listen for them directly on
+            <code>&lt;flex-menu&gt;</code>. You can also access the internal <code>&lt;hamburger-button&gt;</code> through
+            <code>shadowRoot</code> to close the mobile menu after a navigation click:
+        </p>
+        <pre><code>const menu = document.querySelector('#site-menu');
+const hamburger = menu.shadowRoot.querySelector('hamburger-button');
+
+menu.addEventListener('menu-item-click', (ev) =&gt; {
+    console.log('Selected:', ev.detail.target.href);
+    hamburger?.close(); // Collapse portrait menu after selection
+});
+
+menu.addEventListener('hamburger-toggle', (ev) =&gt; {
+    console.log('Hamburger open:', ev.detail.isOpen);
+});</code></pre>
+
+        <p class="doc-nav">
+            <a class="fgblue" href="#hamburger-button">&larr; Hamburger Button</a> |
+            <a class="fgblue" href="#all">View All Docs Together</a>
+        </p>
     </template>
 
     <template id="configuration">
